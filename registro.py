@@ -3,19 +3,19 @@ registro_aspirantes = []
 def registrar_aspirante():
     while True:
         try:
-            documento = int(input("Ingrese el número de documento: "))
+            documento = int(input("Por favor, ingrese el número de documento: "))
             break
         except ValueError:
             print("Error: El documento debe ser un número entero.")
 
-    nombre = input("Ingrese el nombre completo: ")
-    carrera = input("Ingrese la carrera a la que aspira: ")
+    nombre = input("Por favor, ingrese su nombre completo: ")
+    carrera = input("Por favor, ingrese la carrera a la que aspira: ")
 
     registro_aspirante = {
         "documento": documento,
         "nombre": nombre,
         "carrera": carrera,
-        "estado": "pendiente"
+        "estado": "Pendiente"
     }
 
     registro_aspirantes.append(registro_aspirante)
