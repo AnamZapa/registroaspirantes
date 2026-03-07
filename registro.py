@@ -1,25 +1,24 @@
 registro_aspirantes = []
 
 def registrar_aspirante():
-    documento = input("Ingrese el número de documento: ")
+    while True:
+        try:
+            documento = int(input("Ingrese el número de documento: "))
+            break
+        except ValueError:
+            print("Error: El documento debe ser un número entero.")
 
-    # Validar documento repetido
-    for aspirante in registro_aspirantes:
-        if aspirante["documento"] == documento:
-            print("Ya existe un aspirante con ese documento.")
-        return
-
-    nombre = input("Ingrese su nombre completo: ")
+    nombre = input("Ingrese el nombre completo: ")
     carrera = input("Ingrese la carrera a la que aspira: ")
 
-    nuevo_aspirante = {
+    registro_aspirante = {
         "documento": documento,
         "nombre": nombre,
         "carrera": carrera,
         "estado": "pendiente"
     }
 
-    registro_aspirantes.append(nuevo_aspirante)
+    registro_aspirantes.append(registro_aspirante)
     print("Aspirante registrado exitosamente.")
 
 def mostrar_aspirantes():
